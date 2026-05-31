@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ijpapa | AI Ready Data Architect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-bold text-indigo-400 hover:text-indigo-300 transition-colors tracking-wide">
+        ijpapa
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex gap-8 text-slate-300 text-sm">
+        <li><a href="#about" class="nav-link hover:text-white transition-colors">About</a></li>
+        <li><a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a></li>
+        <li><a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Mobile Hamburger -->
+      <button id="hamburger" class="md:hidden text-slate-300 hover:text-white transition-colors" aria-label="메뉴 열기">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-800/95 backdrop-blur px-6 py-4 border-t border-slate-700/50">
+      <ul class="flex flex-col gap-4 text-slate-300">
+        <li><a href="#about" class="mobile-nav-link block py-1 hover:text-white transition-colors">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link block py-1 hover:text-white transition-colors">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link block py-1 hover:text-white transition-colors">Projects</a></li>
+        <li><a href="#contact" class="mobile-nav-link block py-1 hover:text-white transition-colors">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="fade-in">
+        <p class="text-emerald-400 font-medium mb-6 tracking-widest text-xs uppercase">Welcome to my portfolio</p>
+        <h1 class="text-7xl md:text-9xl font-bold mb-6 bg-gradient-to-r from-indigo-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent leading-tight">
+          ijpapa
+        </h1>
+        <div class="h-10 flex items-center justify-center mb-8">
+          <p class="text-xl md:text-2xl text-slate-300 font-medium">
+            <span id="typing-text"></span><span class="cursor">|</span>
+          </p>
+        </div>
+        <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+          한 아이의 아빠이자 AI시대를 살아가는 40대 평범한 아저씨
+        </p>
+        <div class="flex gap-4 justify-center flex-wrap">
+          <a href="#projects"
+             class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/30 hover:-translate-y-0.5">
+            프로젝트 보기
+          </a>
+          <a href="#contact"
+             class="px-8 py-3 border border-violet-500/60 text-violet-400 hover:bg-violet-500/10 rounded-xl font-medium transition-all duration-300 hover:-translate-y-0.5">
+            연락하기
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-center">About Me</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 mx-auto mb-16 rounded-full"></div>
+
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p class="text-slate-300 text-lg leading-relaxed mb-6">
+              안녕하세요! 저는 <span class="text-indigo-400 font-semibold">ijpapa</span>입니다.
+              <strong class="text-white">AI Ready Data Architect</strong>로서 데이터의 가치를 극대화하는 일을 합니다.
+            </p>
+            <p class="text-slate-300 text-lg leading-relaxed mb-6">
+              한 아이의 아빠로서, AI가 빠르게 변화시키는 세상 속에서 데이터 기반의 의사결정과
+              AI 활용 가능한 데이터 구조 설계에 열정을 쏟고 있습니다.
+            </p>
+            <p class="text-slate-400 text-lg leading-relaxed">
+              SQL과 데이터 모델링을 핵심 무기로, 복잡한 데이터를 의미 있는 인사이트로
+              변환하는 것을 즐깁니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-3xl mb-3">👨‍👧</div>
+              <h3 class="text-white font-semibold mb-1">아빠</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">한 아이의 소중한 아빠</p>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 hover:border-violet-500/50 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-3xl mb-3">🤖</div>
+              <h3 class="text-white font-semibold mb-1">AI 시대</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">AI와 함께하는 40대</p>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-3xl mb-3">🗄️</div>
+              <h3 class="text-white font-semibold mb-1">데이터</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">데이터로 가치를 창출</p>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1">
+              <div class="text-3xl mb-3">🏗️</div>
+              <h3 class="text-white font-semibold mb-1">아키텍트</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">데이터 구조 설계 전문</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Graph Section -->
+  <section id="network" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-center">Skills Network</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 mx-auto mb-4 rounded-full"></div>
+        <p class="text-slate-500 text-center text-sm mb-8">노드를 클릭하거나 마우스를 올려 상호작용해보세요</p>
+        <div class="rounded-2xl overflow-hidden border border-slate-700/40 shadow-2xl shadow-violet-500/5">
+          <canvas id="network-canvas" style="display: block; width: 100%; height: 580px;"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-28 px-6 bg-slate-800/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-center">Tech Stack</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-500 to-emerald-400 mx-auto mb-16 rounded-full"></div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+          <!-- SQL Card -->
+          <div class="skill-card bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-indigo-500/60 group">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 bg-indigo-500/10 rounded-xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-colors">
+                <span class="text-2xl">🗃️</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white">SQL</h3>
+                <p class="text-indigo-400 text-sm">Database Query</p>
+              </div>
+            </div>
+            <p class="text-slate-400 mb-5 leading-relaxed text-sm">
+              복잡한 쿼리 작성부터 성능 최적화까지, 데이터베이스에서 필요한 정보를 효율적으로 추출하고 분석합니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">SELECT / JOIN</span>
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">집계 함수</span>
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">서브쿼리</span>
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">성능 최적화</span>
+            </div>
+          </div>
+
+          <!-- Data Modeling Card -->
+          <div class="skill-card bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-violet-500/60 group">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 bg-violet-500/10 rounded-xl flex items-center justify-center group-hover:bg-violet-500/20 transition-colors">
+                <span class="text-2xl">📐</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white">Data Modeling</h3>
+                <p class="text-violet-400 text-sm">Architecture Design</p>
+              </div>
+            </div>
+            <p class="text-slate-400 mb-5 leading-relaxed text-sm">
+              데이터 구조를 체계적으로 설계하여 AI 활용이 가능한 확장성 있는 데이터 아키텍처를 구축합니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">ERD 설계</span>
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">정규화</span>
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">스키마 설계</span>
+              <span class="px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full text-xs font-medium">AI Ready</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-center">Projects</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-emerald-400 mx-auto mb-4 rounded-full"></div>
+        <p class="text-slate-500 text-center text-sm mb-16">포트폴리오 프로젝트 (업데이트 예정)</p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Project Card 1 -->
+          <div class="project-card bg-slate-800 rounded-2xl p-6 border border-violet-500/20 hover:border-violet-500/60 flex flex-col">
+            <div class="text-4xl mb-4">🗄️</div>
+            <h3 class="text-lg font-bold text-white mb-2">데이터 웨어하우스 설계</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow">
+              기업 데이터를 통합하는 데이터 웨어하우스 아키텍처를 설계하고 구축한 프로젝트입니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">SQL</span>
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">Data Modeling</span>
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">ETL</span>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="flex-1 text-center py-2 border border-indigo-500/50 text-indigo-400 hover:bg-indigo-500/10 rounded-lg text-sm transition-colors">GitHub</a>
+              <a href="#" class="flex-1 text-center py-2 border border-slate-600 text-slate-400 hover:bg-slate-700 rounded-lg text-sm transition-colors">Demo</a>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="project-card bg-slate-800 rounded-2xl p-6 border border-violet-500/20 hover:border-violet-500/60 flex flex-col">
+            <div class="text-4xl mb-4">🔍</div>
+            <h3 class="text-lg font-bold text-white mb-2">AI Ready 데이터 파이프라인</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow">
+              AI 모델 학습에 적합한 형태로 데이터를 전처리하고 관리하는 파이프라인 구축 프로젝트입니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">SQL</span>
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">Python</span>
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">AI</span>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="flex-1 text-center py-2 border border-indigo-500/50 text-indigo-400 hover:bg-indigo-500/10 rounded-lg text-sm transition-colors">GitHub</a>
+              <a href="#" class="flex-1 text-center py-2 border border-slate-600 text-slate-400 hover:bg-slate-700 rounded-lg text-sm transition-colors">Demo</a>
+            </div>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div class="project-card bg-slate-800 rounded-2xl p-6 border border-violet-500/20 hover:border-violet-500/60 flex flex-col">
+            <div class="text-4xl mb-4">📊</div>
+            <h3 class="text-lg font-bold text-white mb-2">ERD 기반 마스터 데이터 관리</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5 flex-grow">
+              기업 마스터 데이터를 체계적으로 관리하기 위한 ERD 설계 및 관리 시스템 구축 프로젝트입니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">ERD</span>
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">DB 설계</span>
+              <span class="px-2 py-1 bg-emerald-400/10 text-emerald-400 rounded text-xs font-medium">MDM</span>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="flex-1 text-center py-2 border border-indigo-500/50 text-indigo-400 hover:bg-indigo-500/10 rounded-lg text-sm transition-colors">GitHub</a>
+              <a href="#" class="flex-1 text-center py-2 border border-slate-600 text-slate-400 hover:bg-slate-700 rounded-lg text-sm transition-colors">Demo</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-28 px-6 bg-slate-800/20">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">Contact</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto mb-6 rounded-full"></div>
+        <p class="text-slate-400 text-lg mb-12 leading-relaxed">
+          데이터 아키텍처, AI 데이터 전략, 또는 협업에 관심이 있으신가요?<br>
+          편하게 연락해 주세요!
+        </p>
+
+        <a href="mailto:ijpapa2408@gmail.com"
+           class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl font-semibold text-lg transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/30 hover:-translate-y-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          ijpapa2408@gmail.com
+        </a>
+
+        <div class="mt-10 flex justify-center gap-4">
+          <a href="mailto:ijpapa2408@gmail.com"
+             class="w-12 h-12 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-indigo-500/50 rounded-xl flex items-center justify-center text-slate-400 hover:text-indigo-400 transition-all duration-300"
+             aria-label="이메일">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/ijpapa" target="_blank" rel="noopener noreferrer"
+             class="w-12 h-12 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-violet-500/50 rounded-xl flex items-center justify-center text-slate-400 hover:text-violet-400 transition-all duration-300"
+             aria-label="GitHub">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="text-slate-500 text-sm">
+        © 2024 <span class="text-slate-400 font-medium">ijpapa</span>. All rights reserved.
+      </p>
+      <p class="text-slate-600 text-xs mt-1">AI Ready Data Architect</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
